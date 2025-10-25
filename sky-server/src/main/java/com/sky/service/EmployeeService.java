@@ -24,5 +24,20 @@ public interface EmployeeService {
      */
     PageResult pageQuery(EmployeePageQueryDTO employeePageQueryDTO);
 
+    /**
+     *启动禁用员工账号
+     * @param status
+     * @param id
+     */
     void startOrStop(Integer status, long id);
+
+    /**
+     * id查员工
+     * @param id
+     * @return
+     */
+    Employee getById(Long id);
+
+    void update(EmployeeDTO employeeDTO);
+
 }
