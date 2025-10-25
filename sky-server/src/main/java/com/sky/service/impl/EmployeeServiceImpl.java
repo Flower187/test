@@ -107,5 +107,15 @@ public class EmployeeServiceImpl implements EmployeeService {
         List<Employee> records = page.getResult();
         return new PageResult(total,records);
     }
+/*
+启动禁止员工账号
+ */
+    @Override
+    public void startOrStop(Integer status, long id) {
+        Employee employee=new Employee();
+        employee.setStatus(status);
+        employee.setId(id);
+        employeeMapper.update(employee);
+    }
 
 }
