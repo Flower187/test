@@ -21,7 +21,10 @@ import springfox.documentation.spring.web.plugins.Docket;
 import javax.validation.constraints.AssertFalse;
 import java.awt.*;
 import java.util.List;
-
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 /**
  * 配置类，注册web层相关组件
  */
@@ -88,5 +91,17 @@ public class WebMvcConfiguration extends WebMvcConfigurationSupport {
     }
 
 
+    @Configuration
+    public class WebMvcConfig implements WebMvcConfigurer {
+
+        @Value("${sky.local-storage.base-path:/uploads}")
+        private String basePath;
+
+        @Override
+        public void addResourceHandlers(ResourceHandlerRegistry registry) {
+            registry.addResourceHandler("/files/**")
+                    .addResourceLocations("file:" + basePath + "/");
+        }
+    }
 
 }
