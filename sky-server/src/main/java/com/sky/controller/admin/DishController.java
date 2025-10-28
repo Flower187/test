@@ -5,12 +5,10 @@ import com.sky.dto.DishPageQueryDTO;
 import com.sky.result.PageResult;
 import com.sky.result.Result;
 import com.sky.service.DishService;
-import com.sky.service.impl.dishService;
+import com.sky.vo.DishVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
-import io.swagger.annotations.Info;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.ibatis.annotations.Delete;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -53,15 +51,37 @@ private DishService dishService;
 
     }
 
-    //删除菜品
+    /**
+     * 菜品批量删除
+     *
+     * @param ids
+     * @return
+     */
     @DeleteMapping
-    @ApiOperation("批量删除菜品")
-    public Result deleteByIds(@RequestParam List<Long> ids) {
-         log.info("批量删除菜品的id：{}",ids);
-
-        dishService.deleteByIds(ids);
-         return Result.success();
-
+    @ApiOperation("菜品批量删除")
+    public Result delete(@RequestParam List<Long> ids) {
+        log.info("菜品批量删除：{}", ids);
+        dishService.deleteBatch(ids);
+        return Result.success();
     }
 
+
+    //根据id查询菜品
+    @GetMapping("/{id}")
+    @ApiOperation("id查询菜品")
+    public Result<DishVO> getByI(@PathVariable Long id) {
+        log.info("根据id：{}查询菜品",id);
+        DishVO dishVO= dishService.getByIdWithFlavor(id);
+        return Result.success(dishVO);
+    }
+
+    //修改菜品信息
+    @PutMapping
+    @ApiOperation("修改菜品")
+    public Result update(@RequestBody DishDTO dishDTO) {
+        log.info("根据id修改菜品:{}",dishDTO);
+     dishService.update(dishDTO);
+
+        return  Result.success();
+    }
 }
