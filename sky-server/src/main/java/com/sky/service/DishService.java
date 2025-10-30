@@ -2,6 +2,7 @@ package com.sky.service;
 
 import com.sky.dto.DishDTO;
 import com.sky.dto.DishPageQueryDTO;
+import com.sky.entity.Dish;
 import com.sky.result.PageResult;
 import com.sky.vo.DishVO;
 import org.springframework.stereotype.Service;
@@ -21,4 +22,6 @@ public interface DishService {
 DishVO getByIdWithFlavor(Long id);
 //修改菜品信息
     void update(DishDTO dishDTO);
+//根据分类id返回菜品集合
+    List<Dish> list(Long categoryId);
 }
