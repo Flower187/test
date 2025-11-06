@@ -25,6 +25,6 @@ public interface CategoryService {
 
     void deleteById(long id);
 
-    List<Category> list(short type);
 
+    List<Category> list(Integer type);
 }

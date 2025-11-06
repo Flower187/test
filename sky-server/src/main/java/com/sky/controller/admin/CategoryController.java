@@ -93,7 +93,7 @@ public class CategoryController {
     //sql语句返回数据的集合list<category>
     @GetMapping("list")
     @ApiOperation("根据类型查询分类")
-    public Result<List<Category>> selectByType(@RequestParam short type){
+    public Result<List<Category>> selectByType( Integer type){
          log.info("根据类型 {} 查询分类",type);
         List<Category> list=categoryService.list(type);
         return Result.success(list);

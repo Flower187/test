@@ -7,7 +7,10 @@ sky:
     username: root
     password: 123456
   redis:
-    host: 192.168.174.129
+    host: localhost
     password: 12345
     port: 6379
     database: 0
+  wechat:
+    appid: wx8f152b5ef6a683aa
+    secret:  b08e4ee987a074599051089846df4f10
