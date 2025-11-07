@@ -34,4 +34,17 @@ public interface ShoppingCartMapper {
             " values (#{name},#{userId},#{dishId},#{setmealId},#{dishFlavor},#{number},#{amount},#{image},#{createTime})")
     void insert(ShoppingCart shoppingCart);
 
+    /**
+     * 根据用户id清空对应的购物车内容
+     * @param currentId
+     */
+    @Delete("delete from shopping_cart where user_id=#{userId}")
+    void deleteByUserId(Long currentId);
+
+    /**
+     * 删除购物车中的商品
+     * @param currentId
+     */
+    @Delete("delete from shopping_cart where id=#{id}")
+    void deleteById(Long currentId);
 }

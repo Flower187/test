@@ -68,8 +68,10 @@ public class ShoppingCartServiceImpl implements ShoppingCartService {
             shoppingCartMapper.insert(shoppingCart);
         }
     }
+
     /**
      * 查看购物车
+     *
      * @return
      */
     public List<ShoppingCart> showShoppingCart() {
@@ -78,4 +80,41 @@ public class ShoppingCartServiceImpl implements ShoppingCartService {
                 userId(BaseContext.getCurrentId()).
                 build());
     }
+
+    /**
+     * 清空购物车
+     */
+    @Override
+    public void cleanShoppingCart() {
+        shoppingCartMapper.deleteByUserId(BaseContext.getCurrentId());
+    }
+
+    @Override
+    public void deleteShoppingCart(ShoppingCartDTO shoppingCartDTO) {
+        ShoppingCart shoppingCart = new ShoppingCart();
+        BeanUtils.copyProperties(shoppingCartDTO, shoppingCart);
+
+        //设置查询条件，查询当前登录用户的购物车数据
+        shoppingCart.setUserId(BaseContext.getCurrentId());
+        List<ShoppingCart> list = shoppingCartMapper.list(shoppingCart);
+        if (list != null && list.size() >0) {
+            shoppingCart=list.get(0);
+
+            Integer number = shoppingCart.getNumber();
+            if(number==1){
+                //当前商品在购物车中的份数为1，直接删除当前记录
+                shoppingCartMapper.deleteById(shoppingCart.getId());
+            }else{
+                //number-1
+                number--;
+                shoppingCart.setNumber(number);
+                //更新数据
+                shoppingCartMapper.updateNumberById(shoppingCart);
+
+            }
+        }
+    }
+
+
+
 }
