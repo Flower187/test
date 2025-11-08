@@ -59,7 +59,8 @@ public class AddressBookServiceImpl implements AddressBookService {
      */
     @Override
     public void update(AddressBook addressBook) {
-     addressBookMapper.update(addressBook);
+
+        addressBookMapper.update(addressBook);
     }
 
     /**
