@@ -11,7 +11,13 @@ import org.springframework.transaction.annotation.EnableTransactionManagement;
 @Slf4j
 @EnableCaching
 public class SkyApplication {
-    public static void main(String[] args) {
+
+    static {
+        System.setProperty("druid.mysql.usePingMethod", "false");
+    }
+
+
+        public static void main(String[] args) {
         SpringApplication.run(SkyApplication.class, args);
         log.info("server started");
 

@@ -1,5 +1,6 @@
 package com.sky.config;
 
+import com.github.xiaoymin.knife4j.spring.annotations.EnableKnife4j;
 import com.sky.interceptor.JwtTokenAdminInterceptor;
 import com.sky.interceptor.JwtTokenUserInterceptor;
 import com.sky.json.JacksonObjectMapper;
@@ -12,25 +13,23 @@ import org.springframework.http.converter.json.MappingJackson2HttpMessageConvert
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurationSupport;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import springfox.documentation.builders.ApiInfoBuilder;
 import springfox.documentation.builders.PathSelectors;
 import springfox.documentation.builders.RequestHandlerSelectors;
 import springfox.documentation.service.ApiInfo;
 import springfox.documentation.spi.DocumentationType;
 import springfox.documentation.spring.web.plugins.Docket;
+import springfox.documentation.swagger2.annotations.EnableSwagger2;
 
-import javax.validation.constraints.AssertFalse;
-import java.awt.*;
 import java.util.List;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
-import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+
 /**
  * 配置类，注册web层相关组件
  */
 @Configuration
 @Slf4j
+
 public class WebMvcConfiguration extends WebMvcConfigurationSupport {
 
     @Autowired
@@ -79,20 +78,6 @@ public class WebMvcConfiguration extends WebMvcConfigurationSupport {
         converters.add(0,converter);
     }
 
-
-    @Configuration
-    public class WebMvcConfig implements WebMvcConfigurer {
-
-        @Value("${sky.local-storage.base-path:/uploads}")
-        private String basePath;
-
-        @Override
-        public void addResourceHandlers(ResourceHandlerRegistry registry) {
-            registry.addResourceHandler("/files/**")
-                    .addResourceLocations("file:" + basePath + "/");
-        }
-    }
-
     @Bean
     public Docket docket1(){
         log.info("准备生成接口文档...");
@@ -134,9 +119,6 @@ public class WebMvcConfiguration extends WebMvcConfigurationSupport {
 
         return docket;
     }
-
-
-
 
 
 }
