@@ -5,6 +5,10 @@ import com.sky.dto.OrdersPageQueryDTO;
 import com.sky.entity.Orders;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
+import org.apache.ibatis.annotations.Update;
+
+import java.time.LocalDateTime;
+import java.util.List;
 
 @Mapper
 public interface OrderMapper {
@@ -34,4 +38,25 @@ public interface OrderMapper {
      * @param ordersPageQueryDTO
      */
     Page<Orders> pageQuery(OrdersPageQueryDTO ordersPageQueryDTO);
+
+    /**
+     * 根据id查询订单
+     * @param id
+     * @return
+     */
+    @Select("select * from orders where id=#{id}")
+    Orders getById(long id);
+
+    // 根据状态，分别查询出待接单、待派送、派送中的订单数量
+     @Select("select count(id) from orders where status=#{status}")
+    Integer countStatus(Integer status);
+
+
+  //根据订单状态与时间查询
+    @Select("select * from orders where status=#{status} and order_time<#{time}")
+    List<Orders> getByStatusAndOrderTimeLT(Integer status, LocalDateTime time);
+
+  //跳过支付功能中的更新方法
+    @Update("update orders set status=#{orderStatus},pay_status=#{orderPaidStatus},checkout_time=#{check_out_time} where number=#{orderNumber}")
+    void updateStatus(Integer orderStatus, Integer orderPaidStatus, LocalDateTime check_out_time,String orderNumber);
 }

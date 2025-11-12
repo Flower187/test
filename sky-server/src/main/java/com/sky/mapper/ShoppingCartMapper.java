@@ -47,4 +47,10 @@ public interface ShoppingCartMapper {
      */
     @Delete("delete from shopping_cart where id=#{id}")
     void deleteById(Long currentId);
+
+    /**
+     * 批量添加购物车对象到数据库
+     * @param shoppingCartList
+     */
+    void insertBatch(List<ShoppingCart> shoppingCartList);
 }
